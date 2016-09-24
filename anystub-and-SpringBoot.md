@@ -17,11 +17,11 @@ public class Worker {
     }
 }
 
-// stubbed component
+// remote access component
 @Component
 public class SourceSystem {
     public String get() throws IOException {
-       return remote_call_invokation();
+       return remote_call_invokation("http://for-example.com/remote_access");
     }
 }
 ```
