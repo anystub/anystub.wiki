@@ -1,0 +1,21 @@
+mvn relase:prepare release:perform -Darguments='-Dgpg.skip=false -DskipTests'
+
+settings.xml should contain
+
+    <server>
+      <id>ossrh</id>
+      <username>****</username>
+      <password>*****</password>
+    </server>
+
+
+    <profile>
+      <id>ossrh</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <gpg.executable>gpg2</gpg.executable>
+        <gpg.passphrase></gpg.passphrase>
+      </properties>
+    </profile>
