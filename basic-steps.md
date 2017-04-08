@@ -25,6 +25,13 @@ If your `supplier` returns not `String` objects `request` needs to know how to c
 
 Sometimes it's much easier to build object from several different values. `Encoder` extracts several values from object, `Decoder` builds object using several values.
 
+# Integration
+
+
+
 # Control
+Response consistency is only one part for testing. 
+
 ## matching
+
 ## counting
