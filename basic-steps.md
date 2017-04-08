@@ -1,9 +1,9 @@
 # Intro:
-1. Real system, external system, upstream. In the application it reflects as a component in your application that communicates with external system to obtain data. Usually in your code there is a component that sends requests with different parameter to external system. We expect the external system will return the same result for the same request with the same set of parameters. 
+* Real system, external system, upstream. In the application it reflects as a component in your application that communicates with external system to obtain data. Usually in your code there is a component that sends requests with different parameter to external system. We expect the external system will return the same result for the same request with the same set of parameters. 
 Apart from components for communications you have business components. Basically this kind components have determinate algorithm to process data. It means if it gets the same data it will produce the same result.
 Third part of many applications is generate reports, formating results for consumers. Of cause there are **Integration tests** to test all components together but the big issue of this approach we rely on external system as a provider input data. When you write automatic tests you often expect that external system will return the same result for a long period of time (at least this assumption makes tests simpler). But external systems are changing. Collecting and mocking big sets data are taring and boring. Anystub will help you to freeze university.
-1. Document is a set of requests' parameters, response values or result's exception. Document includes information about one request.
-1. Stub is a collection of documents in a file. Anystub allows you to build this file automatically when you run your tests.
+* Document is a set of requests' parameters, response values or result's exception. Document includes information about one request.
+* Stub is a collection of documents in a file. Anystub allows you to build this file automatically when you run your tests.
 
 # Requests
 Main functionality is kept in `class org.anystub.Base`. This class manages stub.
