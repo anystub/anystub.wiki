@@ -31,6 +31,8 @@ At this diagram is shown the trivial idea about distribute responsibilities. Thi
 
 ![basic schema](http://s3.eu-central-1.amazonaws.com/anystub/design.jpg)
 
+this diagram means you should have a way to assign _SourceSystem_ to _Processor_ (ex. via constructor, set-method, auto-wiring and so on), and _getData_ method of _Processor_ will use _SourceSystem_ to request upstream. 
+
 just two notes:
 * try to incorporate all functionality getting access to the data in one component (ex1. you need to get data from database: this component should convert request from domain to SQL-query and response to object, ex2. getting data from web-service: this component should convert requests from business layer to http-request);
 * it's necessarily to be able to pass concrete implementation of SourceSystem to the processor.
@@ -48,8 +50,26 @@ Testing of _SourceSystem_ is out of scope this approach. You need to consider th
 * create unit-tests for transformations in _SourceSystem_ component. 
 * during first request flow goes via _SourceSystem_. You have one-times checking this component.
 * if upstream doesn't contain data yet you could create stub manually and start working without it. 
+basic test might look like this:
+```
+Base stub = new Base();
+SourceSystem upstream = new SourceSystem();
+SourceSystem stubbedUpstream = new SourceSystem(){
+   ClientData request(RequestParam params){
+      return stub.requests(()->upstream.request(), ...);
+   }
+}
+
+Processor processor = new Processor(stubbedUpstream);
+
+ClientData result = processor.getData();
+
+// checking result ... 
+
+```
 
 # Control. matching and counting
+
 Response consistency is only one part for testing. When you write tests for your white-box system you exactly know which and how many requests should be sent to upstream. Anystub provides you methods to check behavioral of your _Processor_ component.  
 
 
