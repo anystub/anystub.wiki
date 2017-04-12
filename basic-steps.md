@@ -39,11 +39,17 @@ This design of components allows your to design tests next way
 
 ![test design](https://s3.eu-central-1.amazonaws.com/anystub/testdesign.jpg)
 
-for tests you will create extra component _TestSourceSystem_ which reuses existed component _SourseSystem_ to communicate with external system and incorporate it with stub. The goal is _TestSourceSystem_ component is to manage requests this way if a request has not been requested from real source system _TestSourceSystem_ should request it from _SourceSystem_ and keep the response in stub otherwise to reconstruct response from stub. 
+For tests you will create extra component _TestSourceSystem_ which reuses existed component _SourseSystem_ to communicate with external system and incorporate it with stub. The goal is _TestSourceSystem_ component is to manage requests this way if a request has not been requested from real source system _TestSourceSystem_ should request it from _SourceSystem_ and keep the response in stub otherwise to reconstruct response from stub. 
 
-# Control
-Response consistency is only one part for testing. 
+So requested once you've got persistent 
 
-## matching
+Testing of _SourceSystem_ is out of scope this approach. You need to consider this ideas:
+* make your _SourceSystem_ components as simpler as possible. Ideally you only need to reuse well tested library like JdbcTemplate, Apache HTTP-Client and so on. 
+* create unit-tests for transformations in _SourceSystem_ component. 
+* during first request flow goes via _SourceSystem_. You have one-times checking this component.
+* if upstream doesn't contain data yet you could create stub manually and start working without it. 
 
-## counting
+# Control. matching and counting
+Response consistency is only one part for testing. When you write tests for your white-box system you exactly know which and how many requests should be sent to upstream. Anystub provides you methods to check behavioral of your _Processor_ component.  
+
+
