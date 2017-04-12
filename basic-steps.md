@@ -34,7 +34,7 @@ just two notes:
 * it's necessarily to be able to pass concrete implementation of SourceSystem to the processor.
 
 This design of components allows your to design tests next way  
-![test design](https://drive.google.com/open?id=0B58m-kLvwBlCOS1vRlZMSGJFeXc/view)
+![test design](https://lh6.googleusercontent.com/xqUFs0puJ0_jdN9dzj2JFsWQ_zThM2gY8euyX2LHmOKBHDTAy9VopRc23w9pfCCew_ZuSO08_rmQKqU=w1600-h792-rw)
 for test you will create extra component which reuses existed component to communicate with external system and incorporate it with stub. The goal is TestSourceSystem component is to manage requests. if the request has not been requested from real source system TestSourceSystem should request from SourceSystem otherwise to reconstruct response   from stored data. 
 
 # Control
