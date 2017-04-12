@@ -28,7 +28,7 @@ Sometimes it's much easier to build object from several different values. `Encod
 # Integration
 If you start reading any book about unit testing (or even TDD) you will encounter with statement you need to design your classes in certain way then you will get many benefits ... Integration tests will require from you design your components in special way. 
 At this diagram is shown the trivial idea about distribute responsibilities. This is enough to have well tested project. 
-![basic schema](https://drive.google.com/file/d/0B58m-kLvwBlCWEl1c1M3dUY1UVE/view)
+![basic schema](https://www.dropbox.com/s/3xxyvgi05c1twwh/design.jpg)
 just two notes:
 * try to incorporate all functionality getting access to the data in one component (ex1. you need to get data from database: this component should convert request from domain to SQL-query and response to object, ex2. getting data from web-service: this component should convert requests from business layer to http-request);
 * it's necessarily to be able to pass concrete implementation of SourceSystem to the processor.
