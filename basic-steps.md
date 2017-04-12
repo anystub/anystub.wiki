@@ -111,5 +111,5 @@ assertEquals(1, base.times("http://upstream/get-client-info?id=12"));
 
 after all of this:
 * you can get the same result no matter how upstream is changing
-* you can control behavioral your system (it could unexpectedly send three requests). maybe send three requests is ok. but you will be informed if something is changed
+* you can control behavioral your system (it could unexpectedly send three requests). maybe sending three requests is ok for next stage but you will be informed if something is changed
 * you could check your processor build correct requests
