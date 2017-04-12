@@ -64,12 +64,52 @@ Processor processor = new Processor(stubbedUpstream);
 
 ClientData result = processor.getData();
 
-// checking result ... 
-
+// validate the result ... 
+assertEquals("John", result.firstName);
 ```
 
 # Control. matching and counting
 
-Response consistency is only one part for testing. When you write tests for your white-box system you exactly know which and how many requests should be sent to upstream. Anystub provides you methods to check behavioral of your _Processor_ component.  
+Validating response is only one part for testing. When you write tests for your white-box system you exactly know which and how many requests should be sent to upstream. Anystub provides you methods to check behavioral of your _Processor_ component.
+Let's look at the example: 
+``` 
+class SourceSystem{
+  
+  // execute get-request to upstream
+  public String request(String url){
+    ...
+  }
+}
 
+class Processor{
 
+   public Processor(SourceSystem sourceSystem){
+     ...
+   }
+  /**
+   * provides detailed info about user and his credit-rating
+   */
+  public ClientData getDate(RequestParam params){
+     // sends two requests to upstream: 
+     //  - to obtain name (http://upstream/get-client-info?id=12), 
+     //  - to obtain credit-history via SourceSystem (http://upstream/get-client-rating?socialId=123-321)
+     // processing response and building result 
+  }
+}
+```
+
+Now we could expand validating results
+```
+Base base = new Base();
+...
+ClientData result = processor.getData();
+// validate the result ... 
+assertEquals("John", result.firstName);
+assertEquals(2, base.times());
+assertEquals(1, base.times("http://upstream/get-client-info?id=12"));
+``` 
+
+after all of this:
+* you can get the same result no matter how upstream is changing
+* you can control behavioral your system (it could unexpectedly send three requests). maybe send three requests is ok. but you will be informed if something is changed
+* you could check your processor build correct requests
