@@ -28,14 +28,18 @@ Sometimes it's much easier to build object from several different values. `Encod
 # Integration
 If you start reading any book about unit testing (or even TDD) you will encounter with statement you need to design your classes in certain way then you will get many benefits ... Integration tests will require from you design your components in special way. 
 At this diagram is shown the trivial idea about distribute responsibilities. This is enough to have well tested project. 
-![basic schema](https://www.dropbox.com/s/3xxyvgi05c1twwh/design.jpg)
+
+![basic schema](http://s3.eu-central-1.amazonaws.com/anystub/design.jpg)
+
 just two notes:
 * try to incorporate all functionality getting access to the data in one component (ex1. you need to get data from database: this component should convert request from domain to SQL-query and response to object, ex2. getting data from web-service: this component should convert requests from business layer to http-request);
 * it's necessarily to be able to pass concrete implementation of SourceSystem to the processor.
 
-This design of components allows your to design tests next way  
+This design of components allows your to design tests next way
+
 ![test design](https://s3.eu-central-1.amazonaws.com/anystub/testdesign.jpg)
-for test you will create extra component which reuses existed component to communicate with external system and incorporate it with stub. The goal is TestSourceSystem component is to manage requests. if the request has not been requested from real source system TestSourceSystem should request from SourceSystem otherwise to reconstruct response   from stored data. 
+
+for tests you will create extra component _TestSourceSystem_ which reuses existed component _SourseSystem_ to communicate with external system and incorporate it with stub. The goal is _TestSourceSystem_ component is to manage requests this way if a request has not been requested from real source system _TestSourceSystem_ should request it from _SourceSystem_ and keep the response in stub otherwise to reconstruct response from stub. 
 
 # Control
 Response consistency is only one part for testing. 
