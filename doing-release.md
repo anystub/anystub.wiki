@@ -1,4 +1,5 @@
-mvn release:prepare release:perform -Darguments='-Dgpg.skip=false -DskipTests'
+mvn --batch-mode release:prepare release:perform -Darguments='-Dgpg.skip=false'
+
 
 settings.xml should contain
 
