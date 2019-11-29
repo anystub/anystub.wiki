@@ -20,3 +20,5 @@ settings.xml should contain
         <gpg.passphrase></gpg.passphrase>
       </properties>
     </profile>
+
+manual close/release in https://oss.sonatype.org/
